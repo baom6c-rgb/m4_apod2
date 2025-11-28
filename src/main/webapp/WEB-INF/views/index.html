@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="layout :: head"></head>
+
+<body>
+<nav th:replace="layout :: navbar"></nav>
+
+<div style="text-align:center; margin-top:20px;">
+    <h2>Bức ảnh NASA APOD hôm nay</h2>
+
+    <!-- Ảnh APOD -->
+    <img id="img-of-the-day" style="max-width:600px; border-radius:8px; display:block; margin:auto;">
+
+    <script>
+        let query = "https://api.nasa.gov/planetary/apod?api_key=vxlSghsO8EmrbbATVUbQu9b0bMDmwDQBxZCozzaF";
+
+        let request = new XMLHttpRequest();
+        request.open("GET", query);
+        request.onload = function() {
+            if (request.status === 200) {
+                let response = JSON.parse(request.responseText);
+                document.getElementById("img-of-the-day").src = response.url;
+            }
+        };
+        request.send();
+    </script>
+</div>
+
+<!-- COMMENT LIST -->
+<div style="width: 600px; margin: 20px auto;">
+    <h3>Comments</h3>
+
+    <div th:each="c : ${comments}">
+        <p>
+            <b th:text="${c.author}"></b>:
+            <span th:text="${c.content}"></span><br>
+            <small style="color:gray;"
+                   th:text="${#temporals.format(c.createdAt, 'dd/MM/yyyy HH:mm')}"></small>
+        </p>
+    </div>
+
+    <!-- PAGINATION -->
+    <div style="text-align:center;">
+        <a th:if="${comments.hasPrevious()}"
+           th:href="@{/apod(page=${comments.number - 1})}">Previous</a>
+
+        <span th:text="${comments.number + 1}"></span> /
+        <span th:text="${comments.totalPages}"></span>
+
+        <a th:if="${comments.hasNext()}"
+           th:href="@{/apod(page=${comments.number + 1})}">Next</a>
+    </div>
+
+    <h4>Add comment</h4>
+
+    <form action="/apod/comment" method="post">
+        <input name="author" placeholder="Your name" required><br><br>
+        <textarea name="content" placeholder="Your comment" style="width:100%" required></textarea><br><br>
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+<footer th:replace="layout :: footer"></footer>
+
+</body>
+</html>

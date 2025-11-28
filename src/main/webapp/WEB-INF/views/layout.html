@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title>NASA APOD</title>
+    <style>
+        body { font-family: Arial; background: #eef1f5; margin: 0; }
+        nav {
+            background: #111; color: white; padding: 15px; font-size: 24px;
+            text-align: center; letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav th:fragment="navbar">
+    NASA APOD
+</nav>
+
+<footer th:fragment="footer" style="text-align:center; padding:20px; margin-top:50px;">
+    Copyright © 2025
+</footer>
+
+</body>
+</html>
